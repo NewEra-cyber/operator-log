@@ -16,18 +16,18 @@ function loadChatSidebar() {
   chats.sort((a, b) => b.timestamp - a.timestamp);
 
   if (chats.length === 0) {
-    chatList.innerHTML = `<div class="dim small text-center mt-10">No past chats.</div>`;
+    chatList.innerHTML = `<div class="dim small text-center mt-10" style="font-family: var(--font-mono); font-size: 10px; letter-spacing: 1px;">NO LOGS FOUND</div>`;
     return;
   }
 
   chatList.innerHTML = chats.map(c => `
-    <div style="padding: 16px; border-bottom: 1px solid #222; cursor: pointer; display: flex; justify-content: space-between; align-items: center;" 
+    <div style="padding: 14px 16px; margin-bottom: 4px; border-radius: 8px; cursor: pointer; display: flex; justify-content: space-between; align-items: center; background: #0a0a0a; border: 1px solid #1a1a1a; transition: 0.2s;" 
          data-act="load-chat" data-id="${esc(c.id)}">
       <div style="flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">
-        <div class="mono" style="font-size: 12px; color: #fff;">${esc(c.title)}</div>
-        <div class="small color-muted" style="font-size: 10px; margin-top: 4px;">${new Date(c.timestamp).toLocaleDateString()}</div>
+        <div class="mono" style="font-size: 12px; color: #fff; margin-bottom: 4px;">${esc(c.title)}</div>
+        <div class="mono" style="font-size: 10px; color: #666;">${new Date(c.timestamp).toLocaleDateString()}</div>
       </div>
-      <button data-act="delete-chat" data-id="${esc(c.id)}" style="background: none; border: none; color: #ff4b4b; font-size: 16px; padding: 8px;">✕</button>
+      <button data-act="delete-chat" data-id="${esc(c.id)}" style="background: transparent; border: none; color: #333; font-size: 14px; padding: 8px; transition: 0.2s;">✕</button>
     </div>
   `).join("");
 }
@@ -67,16 +67,40 @@ function renderChatMessages() {
   historyDiv.innerHTML = "";
 
   if (chatHistory.length === 0) {
-    historyDiv.innerHTML = `<div class="dim small text-center mt-10">Ask the coach anything about your data.</div>`;
+    // Premium Empty State
+    historyDiv.innerHTML = `
+      <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100%; opacity: 0.5;">
+        <div style="font-size: 48px; margin-bottom: 16px;">🤖</div>
+        <div class="mono" style="font-size: 12px; letter-spacing: 2px; color: #fff; margin-bottom: 8px;">OPERATOR ASSISTANT</div>
+        <div class="small" style="color: #888; text-align: center; max-width: 250px; line-height: 1.5;">Awaiting command. Ask about your meals, lifts, or PRs.</div>
+      </div>
+    `;
     return;
   }
 
   chatHistory.forEach(msg => {
     if (msg.role === "user") {
-      historyDiv.innerHTML += `<div style="align-self: flex-end; background: var(--primary); color: #000; padding: 12px 16px; border-radius: 16px 16px 0 16px; max-width: 85%; font-weight: 500; font-size: 14px;">${esc(msg.content)}</div>`;
+      // User Bubble (Right aligned, white background)
+      historyDiv.innerHTML += `
+        <div style="align-self: flex-end; display: flex; gap: 12px; max-width: 85%;">
+          <div style="background: #fff; color: #000; padding: 14px 18px; border-radius: 16px 16px 4px 16px; font-size: 14px; line-height: 1.4; font-weight: 500;">
+            ${esc(msg.content)}
+          </div>
+        </div>
+      `;
     } else {
+      // AI Bubble (Left aligned, dark background, glowing border)
       let formatted = fmtAI(String(msg.content == null ? "" : msg.content));
-      historyDiv.innerHTML += `<div style="align-self: flex-start; background: #1a1a1a; border: 1px solid #333; color: #fff; padding: 16px; border-radius: 16px 16px 16px 0; max-width: 85%; line-height: 1.5; font-size: 14px;">${formatted}</div>`;
+      historyDiv.innerHTML += `
+        <div style="align-self: flex-start; display: flex; gap: 12px; max-width: 90%;">
+          <div style="width: 32px; height: 32px; border-radius: 50%; background: #111; border: 1px solid #333; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+            <span style="font-size: 14px;">⚡</span>
+          </div>
+          <div style="background: #0a0a0a; border: 1px solid #222; border-left: 2px solid #fff; color: #fff; padding: 16px 20px; border-radius: 4px 16px 16px 16px; font-size: 14px; line-height: 1.6; box-shadow: 0 10px 30px rgba(0,0,0,0.5);">
+            ${formatted}
+          </div>
+        </div>
+      `;
     }
   });
 
@@ -228,7 +252,16 @@ async function sendChatMessage() {
 
         if (secondData.reply) {
           let formatted = fmtAI(secondData.reply);
-          historyDiv.innerHTML += `<div style="align-self: flex-start; background: #1a1a1a; border: 1px solid #333; color: #fff; padding: 16px; border-radius: 16px 16px 16px 0; max-width: 85%; line-height: 1.5; font-size: 14px;">${formatted}</div>`;
+          historyDiv.innerHTML += `
+  <div style="align-self: flex-start; display: flex; gap: 12px; max-width: 90%;">
+    <div style="width: 32px; height: 32px; border-radius: 50%; background: #111; border: 1px solid #333; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+      <span style="font-size: 14px;">⚡</span>
+    </div>
+    <div style="background: #0a0a0a; border: 1px solid #222; border-left: 2px solid #fff; color: #fff; padding: 16px 20px; border-radius: 4px 16px 16px 16px; font-size: 14px; line-height: 1.6; box-shadow: 0 10px 30px rgba(0,0,0,0.5);">
+      ${formatted}
+    </div>
+  </div>
+`;
           chatHistory.push({ role: "user", content: text });
           chatHistory.push({ role: "assistant", content: secondData.reply });
         } else {
@@ -240,7 +273,16 @@ async function sendChatMessage() {
 
     } else if (data.reply) {
       let formatted = fmtAI(data.reply);
-      historyDiv.innerHTML += `<div style="align-self: flex-start; background: #1a1a1a; border: 1px solid #333; color: #fff; padding: 16px; border-radius: 16px 16px 16px 0; max-width: 85%; line-height: 1.5; font-size: 14px;">${formatted}</div>`;
+      historyDiv.innerHTML += `
+  <div style="align-self: flex-start; display: flex; gap: 12px; max-width: 90%;">
+    <div style="width: 32px; height: 32px; border-radius: 50%; background: #111; border: 1px solid #333; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+      <span style="font-size: 14px;">⚡</span>
+    </div>
+    <div style="background: #0a0a0a; border: 1px solid #222; border-left: 2px solid #fff; color: #fff; padding: 16px 20px; border-radius: 4px 16px 16px 16px; font-size: 14px; line-height: 1.6; box-shadow: 0 10px 30px rgba(0,0,0,0.5);">
+      ${formatted}
+    </div>
+  </div>
+`;
       chatHistory.push({ role: "user", content: text });
       chatHistory.push({ role: "assistant", content: data.reply });
     } else {
@@ -2157,7 +2199,12 @@ async function boot() {
 
   // 4. AUTO-BACKUP CHECK
   setTimeout(checkAutoBackup, 5000);
-
+  // Keep input above keyboard on mobile
+  document.getElementById("chatInput").addEventListener("focus", function () {
+    setTimeout(() => {
+      document.getElementById("chatHistory").scrollTop = document.getElementById("chatHistory").scrollHeight;
+    }, 300);
+  });
   // 5. SERVICE WORKER
   if ("serviceWorker" in navigator) {
     navigator.serviceWorker.register("/sw.js").then(function (reg) {
@@ -2204,5 +2251,21 @@ async function boot() {
   }
 }
 
-if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", () => { boot(); });
-else boot();
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", () => { boot(); });
+} else {
+  boot();
+}
+// === CHAT ENTER KEY LISTENER ===
+document.addEventListener("keydown", function (e) {
+  // Check if the user is typing inside the chat input
+  if (e.target && e.target.id === "chatInput") {
+    if (e.key === "Enter") {
+      e.preventDefault(); // Stop the keyboard from adding a new line
+      const sendBtn = document.getElementById("chatSendBtn");
+      if (sendBtn && !sendBtn.disabled) {
+        sendChatMessage();
+      }
+    }
+  }
+});
