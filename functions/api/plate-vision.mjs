@@ -109,8 +109,14 @@ const MACRO_DB = {
   "beef stew": { p: 11.2, cal: 136 },
   "mbuzi wet fry": { p: 18.0, cal: 184 },
   "kamande": { p: 5.8, cal: 96 },
-  "ndengu": { p: 6.3, cal: 100 },
-  "green grams": { p: 6.3, cal: 100 },
+  // PROTEINS & MEATS (Legumes)
+  "ndengu": { p: 7.2, cal: 115 }, // CHANGED: Realistic for Kenyan stewed ndengu (beans + light broth + oil)
+  "ndengu dry": { p: 24.0, cal: 350 }, // NEW: For when the AI sees a bag of raw beans
+  "green grams": { p: 7.2, cal: 115 }, // CHANGED: Alias for ndengu
+  "maharagwe ya nazi": { p: 5.4, cal: 121 },
+  "maharagwe": { p: 5.5, cal: 120 },
+  "beans": { p: 5.5, cal: 120 },
+  "njahi": { p: 5.8, cal: 104 },
   "maharagwe ya nazi": { p: 5.4, cal: 121 },
   "maharagwe": { p: 5.5, cal: 120 },
   "beans": { p: 5.5, cal: 120 },
@@ -144,10 +150,10 @@ const MACRO_DB = {
   "smokie pasua": { p: 7.0, cal: 150 },
   "samosa": { p: 10.0, cal: 320 },
   "kaimati": { p: 4.0, cal: 360 },
-  "mkate wa sinia": { p: 3.0, cal: 190 },  
+  "mkate wa sinia": { p: 3.0, cal: 190 },
   "bread": { p: 8.3, cal: 266 },
   "biscuits": { p: 6.6, cal: 500 },
-  "lemon cream biscuits": { p: 6.6, cal: 500 },  
+  "lemon cream biscuits": { p: 6.6, cal: 500 },
 
   // DRINKS & FRUITS
   "chai ya maziwa": { p: 1.6, cal: 48 },
