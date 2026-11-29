@@ -6,15 +6,31 @@ function getPlanKey(d) {
 }
 
 function getMuscleGroup(exId) {
-  if (["bench", "incdb", "cablefly", "dips"].includes(exId)) return "Chest";
-  if (["row", "rowB", "pulldown", "pulldownB", "pullup"].includes(exId)) return "Back";
-  if (["squat", "legpress", "legext", "lunge", "bss"].includes(exId)) return "Quads";
-  if (["rdl", "legcurlA", "legcurlB"].includes(exId)) return "Hamstrings";
-  if (["ohp", "latraise", "facepull", "reardelt"].includes(exId)) return "Delts";
-  if (["curl", "curlB", "hammer", "supersetA"].includes(exId)) return "Arms";
-  if (["calfA", "calfB"].includes(exId)) return "Calves";
-  if (["cablecr", "hlr", "plank"].includes(exId)) return "Core";
-  if (["cablecr", "hlr", "plank", "cablecrunch", "abwheel", "bicycle", "revcrunch"].includes(exId)) return "Core";
+  // CHEST
+  if (["bench", "incdb", "incdbB", "cablefly", "dips", "incfly"].includes(exId)) return "Chest";
+
+  // BACK (Lats, Rhomboids, Traps)
+  if (["row", "rowB", "pulldown", "pulldownB", "pullup", "straightarm"].includes(exId)) return "Back";
+
+  // QUADS (Front Thighs)
+  if (["squat", "legpress", "legext", "lunge", "bss", "goblet_squat"].includes(exId)) return "Quads";
+
+  // HAMSTRINGS (Posterior Thighs)
+  if (["rdl", "legcurlA", "legcurlB", "db_rdl"].includes(exId)) return "Hamstrings";
+
+  // DELTS (Shoulders)
+  if (["ohp", "latraise", "latraiseB", "facepull", "reardelt", "db_ohp"].includes(exId)) return "Delts";
+
+  // ARMS (Biceps, Triceps, Forearms)
+  if (["curl", "curlB", "hammer", "supersetA", "pushdown", "skullcrusher", "ohp_tri_ext", "db_curl", "tricep_ext"].includes(exId)) return "Arms";
+
+  // CALVES
+  if (["calfA", "calfB", "singlelegcalf"].includes(exId)) return "Calves";
+
+  // CORE (Abs, Obliques)
+  if (["cablecr", "hlr", "plank", "cablecrunch", "cablecrunchB", "abwheel", "bicycle", "revcrunch", "declinecr", "hlrB"].includes(exId)) return "Core";
+
+  // If it's truly not in the list (like 'mealprep' or 'walkA'), return Other
   return "Other";
 }
 

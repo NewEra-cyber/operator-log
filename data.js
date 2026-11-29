@@ -2,33 +2,33 @@ export const TRAINING = [
   {
     key: "upperA", tag: "MON", short: "UPPER A", name: "Upper Body A", focus: "HEAVY CHEST & BACK",
     exercises: [
-      { id: "bench", name: "Barbell Bench Press", equipment: "barbell", weight: 37.5, sets: 4, min: 6, max: 8, inc: 2.5, rest: 150, cues: "Pinch shoulder blades down and back. Lower 2 sec to lower sternum, 0.5-sec pause, explode up. Elbows tucked ~45°.", alternates: [{ id: "db_bench", name: "DB Bench Press", equipment: "dumbbell" }] },
-      { id: "row", name: "Barbell Bent-Over Row", equipment: "barbell", weight: 40, sets: 4, min: 6, max: 8, inc: 2.5, rest: 120, cues: "Hinge at hips, flat back, pull bar to lower waist, squeeze shoulder blades 1 sec.", alternates: [{ id: "db_row", name: "DB Row", equipment: "dumbbell" }] },
-      { id: "pulldown", name: "Lat Pulldown", equipment: "machine", weight: 40, sets: 3, min: 8, max: 10, inc: 2.5, rest: 90, cues: "Grip slightly wider than shoulders. Pull bar smoothly to upper collarbone by driving elbows down toward hips.", alternates: [{ id: "pullup", name: "Pull-ups", equipment: "bodyweight" }] },
-      { id: "incdb", name: "Incline DB Press (30°)", equipment: "dumbbell", weight: 12, sets: 4, min: 8, max: 10, inc: 2, rest: 120, cues: "Bench at low 30°. Keep upper back pinned, elbows at 45°. Lower deep for a stretch, press up squeezing inner elbows." },
+      { id: "bench", name: "Barbell Bench Press", equipment: "barbell", weight: 37.5, sets: 4, min: 8, max: 10, inc: 2.5, rest: 150, cues: "Pinch shoulder blades down and back. Lower 2 sec to lower sternum, 0.5-sec pause, explode up. Elbows tucked ~45°.", alternates: [{ id: "db_bench", name: "DB Bench Press", equipment: "dumbbell" }] },
+      { id: "row", name: "Barbell Bent-Over Row", equipment: "barbell", weight: 40, sets: 4, min: 8, max: 10, inc: 2.5, rest: 120, cues: "Hinge at hips, flat back, pull bar to lower waist, squeeze shoulder blades 1 sec.", alternates: [{ id: "db_row", name: "DB Row", equipment: "dumbbell" }] },
+      { id: "pulldown", name: "Lat Pulldown", equipment: "machine", weight: 40, sets: 3, min: 8, max: 12, inc: 2.5, rest: 90, cues: "Grip slightly wider than shoulders. Pull bar smoothly to upper collarbone by driving elbows down toward hips.", alternates: [{ id: "pullup", name: "Pull-ups", equipment: "bodyweight" }] },
+      { id: "incdb", name: "Incline DB Press (30°)", equipment: "dumbbell", weight: 12, sets: 4, min: 10, max: 12, inc: 2, rest: 120, cues: "Bench at low 30°. Keep upper back pinned, elbows at 45°. Lower deep for a stretch, press up squeezing inner elbows." },
       { id: "incfly", name: "Incline DB Flyes (30°)", equipment: "dumbbell", weight: 6, sets: 3, min: 12, max: 15, inc: 1, rest: 90, cues: "Palms facing each other, soft elbow bend. Open wide for a deep stretch, then sweep inner elbows together without clanking." },
-      { id: "supersetA", name: "Superset: Tri Ext & Lat Raise", equipment: "dumbbell", weight: 15, sets: 3, min: 10, max: 15, inc: 1, rest: 90, cues: "6A Overhead Rope Tri Ext: Flare rope at lockout. 6B DB Lat Raise: Lead with elbows, pinkies slightly higher than thumbs." },
       { id: "curl", name: "DB Bicep Curls", equipment: "dumbbell", weight: 8, sets: 4, min: 10, max: 12, inc: 1, rest: 90, cues: "Elbows pinned to ribs. Curl up, squeeze, lower for a strict 2-second count to full extension." },
-      { id: "bicycle", name: "Bicycle Crunches (Controlled)", equipment: "bodyweight", weight: 0, sets: 3, min: 12, max: 15, inc: 0, rest: 60, cues: "Slow and controlled. Touch opposite elbow to knee. Fully extend the other leg. Focus on the twist (obliques)." }
+      { id: "supersetA", name: "Superset: Tri Ext & Lat Raise", equipment: "dumbbell", weight: 15, sets: 3, min: 12, max: 15, inc: 1, rest: 90, cues: "6A Overhead Rope Tri Ext: Flare rope at lockout. 6B DB Lat Raise: Lead with elbows, pinkies slightly higher than thumbs." },
+      { id: "ohp_tri_ext", name: "Overhead DB Triceps Extension", equipment: "dumbbell", weight: 15, sets: 2, min: 10, max: 12, inc: 1, rest: 60, cues: "Hold DB with both hands overhead. Lower behind head for deep stretch, extend back up without flaring elbows." }
     ]
   },
   {
     key: "lowerA", tag: "TUE", short: "LOWER A", name: "Lower Body A", focus: "QUADS & CORE",
     exercises: [
       { id: "squat", name: "Barbell Back Squat", equipment: "barbell", weight: 40, sets: 4, min: 6, max: 8, inc: 5, rest: 150, cues: "Brace core rigid, sit down between heels to parallel or below, drive up through mid-foot keeping chest proud.", alternates: [{ id: "goblet_squat", name: "Goblet Squat", equipment: "dumbbell" }] },
-      { id: "legpress", name: "Leg Press", equipment: "machine", weight: 70, sets: 4, min: 8, max: 10, inc: 10, rest: 120, cues: "Feet shoulder-width center. Lower smooth to 90° without lower back curling. Press through heels, stop short of locking knees.", alternates: [{ id: "bss", name: "Bulgarian Split Squat", equipment: "dumbbell" }] },
+      { id: "legpress", name: "Leg Press", equipment: "machine", weight: 70, sets: 4, min: 10, max: 12, inc: 10, rest: 120, cues: "Feet shoulder-width center. Lower smooth to 90° without lower back curling. Press through heels, stop short of locking knees.", alternates: [{ id: "bss", name: "Bulgarian Split Squat", equipment: "dumbbell" }] },
       { id: "legcurlA", name: "Lying Leg Curl", equipment: "machine", weight: 30, sets: 3, min: 10, max: 12, inc: 2.5, rest: 90, cues: "Knees aligned with pivot, hips pressed down. Curl smoothly to glutes, hold 1 sec, lower over 2 sec." },
-      { id: "lunge", name: "Walking DB Lunges", equipment: "dumbbell", weight: 8, sets: 3, min: 10, max: 12, inc: 2, rest: 90, cues: "Per leg. Torso upright, long stride, back knee hovers 1-2 inches off floor. Push through front heel." },
       { id: "calfA", name: "Standing Calf Raise", equipment: "machine", weight: 40, sets: 4, min: 12, max: 15, inc: 5, rest: 60, cues: "Balls of feet on edge. Lower heels deep, dead pause 2 sec, drive high onto toes, squeeze 1 sec." },
-      { id: "hlr", name: "Hanging Leg Raise (Pelvic Curl)", equipment: "bodyweight", weight: 0, sets: 3, min: 10, max: 15, inc: 2, rest: 60, cues: "Curl your pelvis up toward your ribcage at the top. Do not just swing your legs up. Lower slowly over 3 seconds." },
-      { id: "cablecrunch", name: "Weighted Kneeling Cable Crunch", equipment: "machine", weight: 20, sets: 3, min: 10, max: 15, inc: 2.5, rest: 60, cues: "Kneel below the cable. Pin elbows to sides. Curl your ribcage down toward your pelvis. Squeeze hard at the bottom, then uncurl slowly." }
+      { id: "goblet_squat", name: "Goblet Squat", equipment: "dumbbell", weight: 20, sets: 2, min: 12, max: 15, inc: 2, rest: 60, cues: "Hold a dumbbell vertically at your chest. Sit down between your heels, keep your chest tall, and drive up through your mid-foot." },
+      { id: "hlr", name: "Hanging Leg Raise (Pelvic Curl)", equipment: "bodyweight", weight: 0, sets: 2, min: 10, max: 15, inc: 2, rest: 60, cues: "Curl your pelvis up toward your ribcage at the top. Do not just swing your legs up. Lower slowly over 3 seconds." },
+      { id: "cablecrunch", name: "Weighted Kneeling Cable Crunch", equipment: "machine", weight: 20, sets: 3, min: 12, max: 15, inc: 2.5, rest: 60, cues: "Kneel below the cable. Pin elbows to sides. Curl your ribcage down toward your pelvis. Squeeze hard at the bottom, then uncurl slowly." }
     ]
   },
   {
     key: "recoveryA", tag: "WED", short: "RECOV", name: "Active Recovery", focus: "MOBILITY & RECON", recovery: true,
     exercises: [
-      { id: "walkA", name: "Light Walk", equipment: "bodyweight", weight: 0, sets: 1, min: 30, max: 45, inc: 0, rest: 0, cues: "Brisk, conversational pace to circulate blood and flush leg soreness." },
-      { id: "mobility", name: "Dynamic Mobility & Foam Rolling", equipment: "bodyweight", weight: 0, sets: 1, min: 15, max: 20, inc: 0, rest: 0, cues: "Hip flexor lunges with torso twists, seated hamstring stretches, roll quads/calves/upper back." },
+      { id: "walkA", name: "Light Walk", equipment: "bodyweight", weight: 0, sets: 1, min: 20, max: 30, inc: 0, rest: 0, cues: "Brisk, conversational pace to circulate blood and flush leg soreness." },
+      { id: "mobility", name: "Dynamic Mobility & Foam Rolling", equipment: "bodyweight", weight: 0, sets: 1, min: 10, max: 15, inc: 0, rest: 0, cues: "Hip flexor lunges with torso twists, seated hamstring stretches, roll quads/calves/upper back." },
       { id: "nutrition", name: "Nutrition & Hydration", equipment: "bodyweight", weight: 0, sets: 1, min: 3, max: 4, inc: 0, rest: 0, cues: "Hit 3-4 liters of water and 120-130g protein to maximize recovery for Thursday." }
     ]
   },
@@ -36,14 +36,16 @@ export const TRAINING = [
     key: "upperB", tag: "THU", short: "UPPER B", name: "Upper Body B", focus: "VERTICAL & ARMS",
     exercises: [
       { id: "ohp", name: "Barbell Overhead Press", equipment: "barbell", weight: 25, sets: 4, min: 6, max: 8, inc: 2.5, rest: 150, cues: "Squeeze glutes/abs hard. Press vertical past face, push head through window at lockout.", alternates: [{ id: "db_ohp", name: "DB Overhead Press", equipment: "dumbbell" }] },
-      { id: "pulldownB", name: "Lat Pulldown", equipment: "machine", weight: 40, sets: 3, min: 8, max: 10, inc: 2.5, rest: 90, cues: "Neutral or overhand grip. Pull to upper chest, hold 1 sec squeeze, control bar back to full stretch." },
+      { id: "pulldownB", name: "Lat Pulldown", equipment: "machine", weight: 40, sets: 3, min: 8, max: 12, inc: 2.5, rest: 90, cues: "Neutral or overhand grip. Pull to upper chest, hold 1 sec squeeze, control bar back to full stretch." },
       { id: "incdbB", name: "Incline DB Press (30°)", equipment: "dumbbell", weight: 10, sets: 3, min: 8, max: 10, inc: 2, rest: 120, cues: "Shoulder blades pinched into bench. Lower for deep clavicular stretch, press up/inward without locking abruptly." },
-      { id: "rowB", name: "Chest-Supported Row", equipment: "machine", weight: 25, sets: 3, min: 8, max: 10, inc: 2.5, rest: 90, cues: "Chest locked on pad, pull elbows to hip pockets to target lower lats, squeeze 1 sec." },
-      { id: "pushdown", name: "Cable Rope Triceps Pushdown", equipment: "machine", weight: 15, sets: 3, min: 10, max: 12, inc: 2.5, rest: 90, cues: "Slight forward lean, pin upper arms to ribs. Push down, split rope ends outward at lockout." },
       { id: "latraiseB", name: "DB Lateral Raise", equipment: "dumbbell", weight: 5, sets: 3, min: 12, max: 15, inc: 1, rest: 60, cues: "Strict form, raise out to shoulder level leading with elbows, pause, lower for 2 sec." },
+      { id: "facepull", name: "Face Pulls (Cables)", equipment: "machine", weight: 10, sets: 3, min: 12, max: 15, inc: 2.5, rest: 60, cues: "Cable at eye height. Pull center of rope to forehead, externally rotate hands back, squeeze rear delts." },
+      { id: "straightarm", name: "Straight-Arm Cable Pulldown", equipment: "machine", weight: 15, sets: 2, min: 12, max: 15, inc: 2.5, rest: 60, cues: "Stand back from cable, arms straight. Pull bar down to thighs using lats. Keep slight bend in elbows, squeeze lats at bottom." },
       { id: "curlB", name: "DB Bicep Curls", equipment: "dumbbell", weight: 6, sets: 3, min: 10, max: 12, inc: 1, rest: 90, cues: "Upper arms motionless at sides. Curl up, supinate (pinkies up), lower to full extension." },
       { id: "hammer", name: "Hammer Curls", equipment: "dumbbell", weight: 8, sets: 3, min: 10, max: 12, inc: 1, rest: 90, cues: "Neutral grip (like holding a hammer). Squeeze brachialis and forearms at the top." },
-      { id: "facepull", name: "Face Pulls (Cables)", equipment: "machine", weight: 10, sets: 3, min: 15, max: 20, inc: 2.5, rest: 60, cues: "Cable at eye height. Pull center of rope to forehead, externally rotate hands back, squeeze rear delts." }
+      { id: "pushdown", name: "Cable Rope Triceps Pushdown", equipment: "machine", weight: 15, sets: 3, min: 12, max: 15, inc: 2.5, rest: 90, cues: "Slight forward lean, pin upper arms to ribs. Push down, split rope ends outward at lockout." },
+      { id: "skullcrusher", name: "Decline DB Skull Crusher", equipment: "dumbbell", weight: 8, sets: 2, min: 10, max: 12, inc: 1, rest: 60, cues: "Lie on decline bench. Hold DBs over chest. Bend elbows to lower weights to forehead, extend back up keeping elbows pinned." },
+      { id: "cablecrunchB", name: "Weighted Kneeling Cable Crunch", equipment: "machine", weight: 20, sets: 2, min: 12, max: 15, inc: 2.5, rest: 60, cues: "Kneel below the cable. Curl ribcage to pelvis. Squeeze hard, then uncurl slowly." }
     ]
   },
   {
@@ -52,8 +54,8 @@ export const TRAINING = [
       { id: "rdl", name: "Romanian Deadlift (RDL)", equipment: "barbell", weight: 60, sets: 4, min: 6, max: 8, inc: 5, rest: 150, cues: "Slight locked knee bend. Push hips straight back, bar skims thighs/shins. Drive hips forward to stand.", alternates: [{ id: "db_rdl", name: "DB Romanian Deadlift", equipment: "dumbbell" }] },
       { id: "bss", name: "Bulgarian Split Squat", equipment: "dumbbell", weight: 12, sets: 3, min: 8, max: 10, inc: 2, rest: 90, cues: "Back foot on bench. Lean torso forward 15° to load glutes. Lower hips straight down, drive up through front heel." },
       { id: "legext", name: "Leg Extensions", equipment: "machine", weight: 45, sets: 3, min: 12, max: 15, inc: 2.5, rest: 90, cues: "Knees align with pivot. Full extension, 1-sec hard quad squeeze, lower over 3 sec." },
-      { id: "legcurlB", name: "Seated Leg Curls", equipment: "machine", weight: 20, sets: 4, min: 10, max: 12, inc: 2.5, rest: 90, cues: "Lock thigh pad tight. Curl heels back underneath, squeeze 1 sec, return under control." },
-      { id: "calfB", name: "Seated Calf Raises", equipment: "machine", weight: 50, sets: 4, min: 12, max: 15, inc: 5, rest: 60, cues: "Knee pad secured. Drop heels into deep stretch, 2-sec pause, push high onto toes, hold 1 sec." },
+      { id: "calfB", name: "Seated Calf Raises", equipment: "machine", weight: 50, sets: 3, min: 15, max: 20, inc: 5, rest: 60, cues: "Knee pad secured. Drop heels into deep stretch, 2-sec pause, push high onto toes, hold 1 sec." },
+      { id: "singlelegcalf", name: "Bodyweight Single-Leg Calf Raise", equipment: "bodyweight", weight: 0, sets: 2, min: 12, max: 15, inc: 0, rest: 60, cues: "Stand on one foot on a step. Lower heel deep, drive up onto toes. Hold for balance." },
       { id: "abwheel", name: "Ab Wheel Rollout", equipment: "bodyweight", weight: 0, sets: 3, min: 8, max: 12, inc: 1, rest: 90, cues: "Keep lower back flat. Roll out as far as you can without sagging. Pull back using your abs, not your hip flexors." },
       { id: "revcrunch", name: "Reverse Crunches (Pelvic Tilt)", equipment: "bodyweight", weight: 0, sets: 3, min: 12, max: 15, inc: 0, rest: 60, cues: "Lie flat. Bring knees to chest by curling your pelvis off the floor. Do not use momentum. Lower slowly." }
     ]
@@ -61,9 +63,9 @@ export const TRAINING = [
   {
     key: "recoveryB", tag: "SAT", short: "REST", name: "Full Recovery", focus: "SYSTEM RESET", recovery: true,
     exercises: [
+      { id: "mealprep", name: "Meal Prep", equipment: "bodyweight", weight: 0, sets: 1, min: 1, max: 1, inc: 0, rest: 0, cues: "Boil beans, prep omena and carbs (rice, ugali, potatoes), restock milk/eggs." },
       { id: "walkB", name: "Recovery Walk", equipment: "bodyweight", weight: 0, sets: 1, min: 30, max: 45, inc: 0, rest: 0, cues: "Brisk 30-45 min walk." },
-      { id: "stretchB", name: "Light Static Stretching", equipment: "bodyweight", weight: 0, sets: 1, min: 10, max: 15, inc: 0, rest: 0, cues: "Chest doorway stretch, hip flexors, hamstrings, lats. 10-15 mins total." },
-      { id: "mealprep", name: "Meal Prep", equipment: "bodyweight", weight: 0, sets: 1, min: 1, max: 1, inc: 0, rest: 0, cues: "Boil beans, prep omena and carbs (rice, ugali, potatoes), restock milk/eggs." }
+      { id: "stretchB", name: "Light Static Stretching", equipment: "bodyweight", weight: 0, sets: 1, min: 10, max: 15, inc: 0, rest: 0, cues: "Chest doorway stretch, hip flexors, hamstrings, lats. 10-15 mins total." }
     ]
   },
   {
@@ -71,8 +73,7 @@ export const TRAINING = [
     exercises: [
       { id: "walkC", name: "Recovery Walk", equipment: "bodyweight", weight: 0, sets: 1, min: 30, max: 45, inc: 0, rest: 0, cues: "Brisk 30-45 min walk." },
       { id: "stretchC", name: "Light Static Stretching", equipment: "bodyweight", weight: 0, sets: 1, min: 10, max: 15, inc: 0, rest: 0, cues: "Chest doorway stretch, hip flexors, hamstrings, lats. 10-15 mins total." },
-      { id: "sleepC", name: "Sleep & Fuel", equipment: "bodyweight", weight: 0, sets: 1, min: 1, max: 1, inc: 0, rest: 0, cues: "7.5-9 hours sleep. Start Monday fully fueled." },
-      { id: "revcrunch", name: "Reverse Crunches (Pelvic Tilt)", equipment: "bodyweight", weight: 0, sets: 3, min: 12, max: 15, inc: 0, rest: 60, cues: "Lie flat. Bring knees to chest by curling your pelvis off the floor. Do not use momentum. Lower slowly." }
+      { id: "sleepC", name: "Sleep & Fuel", equipment: "bodyweight", weight: 0, sets: 1, min: 1, max: 1, inc: 0, rest: 0, cues: "7.5-9 hours sleep. Start Monday fully fueled." }
     ]
   }
 ];
