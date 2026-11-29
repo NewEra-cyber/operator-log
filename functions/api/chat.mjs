@@ -35,9 +35,9 @@ export async function onRequest(context) {
     *************************
 
     RULES:
-    1. If the user asks for a "week review" or "week breakdown", you MUST output a full 7-day timeline (Monday through Sunday). 
-    2. Do NOT skip days. If a day has no logs in the "workoutHistory", you must explicitly state: "[Day Name]: No workout logged." and "[Day Name]: No meals logged."
-    3. If the user asks to compare photos, you must use the "get_photo" tool.
+    1. You know the current date and time from the context. Use it if the user says "today" or "tonight".
+    2. If the user asks to compare photos, you MUST check the "photoInventory". If the photos exist, you MUST call the "get_photo" tool.
+    3. If the user asks for a "week review", output a full 7-day timeline (Monday through Sunday). If a day has no logs, explicitly state "No workout logged."
     4. Be tactical and brief.
     5. FORMATTING: Use HTML <b>bold</b>, not markdown.
   `;

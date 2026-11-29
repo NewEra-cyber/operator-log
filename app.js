@@ -21,13 +21,13 @@ function loadChatSidebar() {
   }
 
   chatList.innerHTML = chats.map(c => `
-    <div style="padding: 12px; border-bottom: 1px solid #333; cursor: pointer; display: flex; justify-content: space-between; align-items: center;" 
+    <div style="padding: 16px; border-bottom: 1px solid #222; cursor: pointer; display: flex; justify-content: space-between; align-items: center;" 
          data-act="load-chat" data-id="${esc(c.id)}">
       <div style="flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">
         <div class="mono" style="font-size: 12px; color: #fff;">${esc(c.title)}</div>
-        <div class="small color-muted" style="font-size: 10px;">${new Date(c.timestamp).toLocaleDateString()}</div>
+        <div class="small color-muted" style="font-size: 10px; margin-top: 4px;">${new Date(c.timestamp).toLocaleDateString()}</div>
       </div>
-      <button data-act="delete-chat" data-id="${esc(c.id)}" style="background: none; border: none; color: #ff4b4b; font-size: 16px; padding: 4px;">✕</button>
+      <button data-act="delete-chat" data-id="${esc(c.id)}" style="background: none; border: none; color: #ff4b4b; font-size: 16px; padding: 8px;">✕</button>
     </div>
   `).join("");
 }
@@ -42,6 +42,7 @@ window.loadChat = function (id) {
 
   document.getElementById("currentChatTitle").textContent = chat.title.toUpperCase();
   document.getElementById("chatSidebar").style.transform = "translateX(-100%)";
+  document.getElementById("sidebarBackdrop").style.display = "none";
 
   renderChatMessages();
 }
@@ -72,10 +73,10 @@ function renderChatMessages() {
 
   chatHistory.forEach(msg => {
     if (msg.role === "user") {
-      historyDiv.innerHTML += `<div style="align-self: flex-end; background: var(--primary); color: #000; padding: 10px 16px; border-radius: 16px 16px 0 16px; max-width: 80%; font-weight: 600;">${esc(msg.content)}</div>`;
+      historyDiv.innerHTML += `<div style="align-self: flex-end; background: var(--primary); color: #000; padding: 12px 16px; border-radius: 16px 16px 0 16px; max-width: 85%; font-weight: 500; font-size: 14px;">${esc(msg.content)}</div>`;
     } else {
       let formatted = fmtAI(String(msg.content == null ? "" : msg.content));
-      historyDiv.innerHTML += `<div style="align-self: flex-start; background: #222; color: #fff; padding: 10px 16px; border-radius: 16px 16px 16px 0; max-width: 80%; line-height: 1.4;">${formatted}</div>`;
+      historyDiv.innerHTML += `<div style="align-self: flex-start; background: #1a1a1a; border: 1px solid #333; color: #fff; padding: 16px; border-radius: 16px 16px 16px 0; max-width: 85%; line-height: 1.5; font-size: 14px;">${formatted}</div>`;
     }
   });
 
@@ -87,6 +88,7 @@ function startNewChat() {
   chatHistory = [];
   document.getElementById("currentChatTitle").textContent = "NEW CONVERSATION";
   document.getElementById("chatSidebar").style.transform = "translateX(-100%)";
+  document.getElementById("sidebarBackdrop").style.display = "none";
   renderChatMessages();
 }
 
@@ -99,13 +101,13 @@ async function sendChatMessage() {
   const sendBtn = document.getElementById("chatSendBtn");
 
   // 1. Add user message to UI
-  historyDiv.innerHTML += `<div style="align-self: flex-end; background: var(--primary); color: #000; padding: 10px 16px; border-radius: 16px 16px 0 16px; max-width: 80%; font-weight: 600;">${esc(text)}</div>`;
+  historyDiv.innerHTML += `<div style="align-self: flex-end; background: var(--primary); color: #000; padding: 12px 16px; border-radius: 16px 16px 0 16px; max-width: 85%; font-weight: 500; font-size: 14px;">${esc(text)}</div>`;
   input.value = "";
   historyDiv.scrollTop = historyDiv.scrollHeight;
 
   // 2. Add loading state
   const loadingId = "loading-" + Date.now();
-  historyDiv.innerHTML += `<div id="${loadingId}" style="align-self: flex-start; background: #222; color: #fff; padding: 10px 16px; border-radius: 16px 16px 16px 0; max-width: 80%;"><span class="spinner"></span> Thinking...</div>`;
+  historyDiv.innerHTML += `<div id="${loadingId}" style="align-self: flex-start; background: #1a1a1a; border: 1px solid #333; color: #fff; padding: 16px; border-radius: 16px 16px 16px 0; max-width: 85%;"><span class="spinner"></span> Thinking...</div>`;
   historyDiv.scrollTop = historyDiv.scrollHeight;
   sendBtn.disabled = true;
 
@@ -113,31 +115,19 @@ async function sendChatMessage() {
   const db = getDB();
   const todayKey = ymd();
   const day = getDay(state.dayKey);
-  const session = getSession(db, day.key, todayKey);
-
-  const meals = (db.logs[todayKey] && db.logs[todayKey].meals) || [];
-  const workoutLog = [];
-
-  day.exercises.forEach(ex => {
-    const s = getExState(session, ex, db);
-    if (s.sets.some(Boolean)) {
-      workoutLog.push({ exercise: ex.name, weight: s.weight, reps: s.reps.filter((r, i) => s.sets[i]), rir: s.rir });
-    }
-  });
+  const now = new Date();
 
   const workoutTimeline = [];
   Object.keys(db.workouts).sort().forEach(k => {
     const parts = k.split("::");
     const dayKey = parts[0];
     const dateStr = parts[1] || k;
-
     const sess = db.workouts[k];
     if (sess.ex && Object.keys(sess.ex).length > 0) {
       const dayData = TRAINING.find(d => d.key === dayKey);
       const sessionName = dayData ? dayData.name : dayKey;
       const dateObj = new Date(dateStr + "T12:00:00");
       const dayOfWeek = dateObj.toLocaleDateString('en-US', { weekday: 'long' });
-
       const exercisesDone = [];
       Object.keys(sess.ex).forEach(exId => {
         const s = sess.ex[exId];
@@ -148,7 +138,6 @@ async function sendChatMessage() {
           exercisesDone.push(`${exName} (${setsDone} sets @ ${s.weight}kg)`);
         }
       });
-
       if (exercisesDone.length > 0) {
         workoutTimeline.push(`[${dateStr} - ${dayOfWeek}] ${sessionName}: ${exercisesDone.join(", ")}`);
       }
@@ -164,12 +153,14 @@ async function sendChatMessage() {
     }
   });
 
+  const mealsToday = (db.logs[todayKey] && db.logs[todayKey].meals) || [];
+
   const context = {
-    date: todayKey,
+    currentTime: now.toLocaleTimeString(),
+    currentDate: todayKey,
     currentDayName: day.name,
-    mealsLoggedToday: meals.map(m => `${m.name} (${m.p}g P, ${m.cal} kcal)`).join(", ") || "None",
+    mealsLoggedToday: mealsToday.map(m => `${m.name} (${m.p}g P, ${m.cal} kcal)`).join(", ") || "None",
     proteinTarget: db.settings.proteinTarget,
-    currentSession: workoutLog,
     workoutHistory: workoutTimeline,
     personalRecords: db.history,
     currentWeight: db.weightLog && db.weightLog.length > 0 ? db.weightLog[db.weightLog.length - 1].weight : "Unknown",
@@ -202,25 +193,42 @@ async function sendChatMessage() {
       const imgB = (dbPhotos[weekB] || {})[pose];
 
       let requestedImages = [];
-      if (imgA) requestedImages.push(imgA.split(",")[1]);
-      if (imgB) requestedImages.push(imgB.split(",")[1]);
+
+      const compressBase64 = async (base64Str) => {
+        return new Promise((resolve) => {
+          const img = new Image();
+          img.onload = () => {
+            const canvas = document.createElement("canvas");
+            const scale = 400 / img.width;
+            canvas.width = 400;
+            canvas.height = img.height * scale;
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            resolve(canvas.toDataURL("image/jpeg", 0.7).split(",")[1]);
+          };
+          img.src = base64Str;
+        });
+      };
+
+      if (imgA) requestedImages.push(await compressBase64(imgA));
+      if (imgB) requestedImages.push(await compressBase64(imgB));
 
       if (requestedImages.length > 0) {
         const secondRes = await fetch("/api/chat", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
-            question: text, // use original question
-            context: context,
-            history: chatHistory.slice(-6),
-            images: requestedImages // Send the base64s
+            question: text,
+            context: { image_data: "provided" },
+            history: [],
+            images: requestedImages
           })
         });
         const secondData = await secondRes.json();
 
         if (secondData.reply) {
           let formatted = fmtAI(secondData.reply);
-          historyDiv.innerHTML += `<div style="align-self: flex-start; background: #222; color: #fff; padding: 10px 16px; border-radius: 16px 16px 16px 0; max-width: 80%; line-height: 1.4;">${formatted}</div>`;
+          historyDiv.innerHTML += `<div style="align-self: flex-start; background: #1a1a1a; border: 1px solid #333; color: #fff; padding: 16px; border-radius: 16px 16px 16px 0; max-width: 85%; line-height: 1.5; font-size: 14px;">${formatted}</div>`;
           chatHistory.push({ role: "user", content: text });
           chatHistory.push({ role: "assistant", content: secondData.reply });
         } else {
@@ -232,20 +240,15 @@ async function sendChatMessage() {
 
     } else if (data.reply) {
       let formatted = fmtAI(data.reply);
-      historyDiv.innerHTML += `<div style="align-self: flex-start; background: #222; color: #fff; padding: 10px 16px; border-radius: 16px 16px 16px 0; max-width: 80%; line-height: 1.4;">${formatted}</div>`;
-
+      historyDiv.innerHTML += `<div style="align-self: flex-start; background: #1a1a1a; border: 1px solid #333; color: #fff; padding: 16px; border-radius: 16px 16px 16px 0; max-width: 85%; line-height: 1.5; font-size: 14px;">${formatted}</div>`;
       chatHistory.push({ role: "user", content: text });
       chatHistory.push({ role: "assistant", content: data.reply });
-
     } else {
       historyDiv.innerHTML += `<div style="color: red; align-self: flex-start;">Error: ${esc(data.error || "AI failed to respond.")}</div>`;
     }
 
     // SAVING LOGIC
     chatImages = [];
-    document.getElementById("chatImagePreview").innerHTML = "";
-    document.getElementById("chatImagePreview").style.display = "none";
-
     if (!currentChatId && chatHistory.length > 0) {
       currentChatId = uid();
       const title = text.substring(0, 30) + (text.length > 30 ? "..." : "");
@@ -978,8 +981,16 @@ document.addEventListener("click", function (ev) {
   }
   if (act === "toggle-sidebar") {
     const sidebar = document.getElementById("chatSidebar");
+    const backdrop = document.getElementById("sidebarBackdrop");
     const isOpen = sidebar.style.transform === "translateX(0px)";
-    sidebar.style.transform = isOpen ? "translateX(-100%)" : "translateX(0px)";
+
+    if (isOpen) {
+      sidebar.style.transform = "translateX(-100%)";
+      backdrop.style.display = "none";
+    } else {
+      sidebar.style.transform = "translateX(0px)";
+      backdrop.style.display = "block";
+    }
     return;
   }
   if (act === "new-chat") {
@@ -2023,7 +2034,6 @@ function migrateOldPhotos(db) {
   if (!db.photos) return;
   const oldKeys = ["front", "side", "back", "chest", "biceps", "triceps", "abs", "legs_front", "legs_back"];
 
-  // Check if we have old photos in the system
   let hasOldPhotos = false;
   Object.values(db.photos).forEach(msPhotos => {
     Object.keys(msPhotos).forEach(k => {
@@ -2031,14 +2041,13 @@ function migrateOldPhotos(db) {
     });
   });
 
-  if (!hasOldPhotos) return; // Nothing to migrate
+  if (!hasOldPhotos) return;
 
   let migratedCount = 0;
 
   Object.keys(db.photos).forEach(ms => {
     const p = db.photos[ms];
 
-    // We map the most likely old poses to the new ones
     if (p["front"] && !p["front_relaxed"]) { p["front_relaxed"] = p["front"]; migratedCount++; }
     if (p["chest"] && !p["most_muscular_front"]) { p["most_muscular_front"] = p["chest"]; migratedCount++; }
     if (p["biceps"] && !p["front_double_biceps"]) { p["front_double_biceps"] = p["biceps"]; migratedCount++; }
@@ -2047,14 +2056,11 @@ function migrateOldPhotos(db) {
     if (p["triceps"] && !p["side_triceps"]) { p["side_triceps"] = p["triceps"]; migratedCount++; }
     if (p["back"] && !p["back_double_biceps"]) { p["back_double_biceps"] = p["back"]; migratedCount++; }
     if (p["side"] && !p["rear_relaxed"]) { p["rear_relaxed"] = p["side"]; migratedCount++; }
-
-    // Optional: We keep the old keys just in case, but you can uncomment the lines below to delete them
-    // oldKeys.forEach(k => delete p[k]);
   });
 
   if (migratedCount > 0) {
     saveDB(db);
-    console.log(`[Migration] Successfully mapped ${migratedCount} old photos to the new 8-pose system.`);
+    console.log(`[Migration] Successfully mapped ${migratedCount} old photos.`);
     toast(`RECOVERED ${migratedCount} OLD PHOTOS`, "green");
   }
 }
