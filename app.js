@@ -776,7 +776,10 @@ async function exportJSON() {
   triggerAutoSync();
 
   const exportData = JSON.parse(JSON.stringify(db));
-  if (!exportData.settings.includePhotos) exportData.photos = {};
+  // Manual file backups NEVER include photos — they live in Cloud Sync only.
+  // This keeps downloads small (a few hundred KB instead of tens of MB).
+  exportData.photos = {};
+  exportData.photoAt = {};
 
   const jsonString = JSON.stringify(exportData);
 
@@ -1276,8 +1279,11 @@ document.addEventListener("click", function (ev) {
 
   if (act === "save-sync") {
     const v = document.getElementById("syncIdInput").value.trim();
-    if (!v) { toast("ENTER A SYNC CODE", "red"); return; }
-    const db = getDB(); db.settings.syncId = v; saveDB(db); render(); toast(v.length < 22 ? "SAVED - WEAK CODE, USE GENERATE SECURE CODE" : "SYNC CODE SAVED", v.length < 22 ? "red" : "green"); return;
+    if (!v) { toast("ENTER A SYNC CODE OR PASSPHRASE", "red"); return; }
+    if (v.length < 16) { toast("USE AT LEAST 16 CHARACTERS", "red"); return; }
+    const db = getDB(); db.settings.syncId = v; saveDB(db); render();
+    toast("SYNC CODE SAVED · KEEP IT SAFE", "green");
+    return;
   }
   if (act === "gen-sync") {
     (async function () {

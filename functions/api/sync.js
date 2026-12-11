@@ -9,6 +9,22 @@
 
 const MAX_ID_LEN = 200;
 const STRONG_ID = /^[A-Za-z0-9_-]{22,128}$/;
+
+// Accepts either a strong existing code (URL-safe, 22+) OR a memorable passphrase
+// (16+ chars, any characters). Passphrases are hashed into a stable URL-safe key so
+// the KV store never sees the raw phrase.
+async function normalizeSyncId(raw) {
+  const trimmed = String(raw || "").trim();
+  if (trimmed.length < 16) return "";
+  if (trimmed.length > 200) return "";
+  if (STRONG_ID.test(trimmed)) return trimmed;   // backwards compatible
+  const bytes = new TextEncoder().encode(trimmed.toLowerCase());
+  const hashBuf = await crypto.subtle.digest("SHA-256", bytes);
+  const hashArr = Array.from(new Uint8Array(hashBuf));
+  const b64 = btoa(String.fromCharCode.apply(null, hashArr))
+    .replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  return "ph_" + b64.slice(0, 40);
+}
 const MAX_BYTES = 24 * 1024 * 1024;            // KV values max out at ~25 MiB
 const RETIRED = '{"__retired":true}';
 
@@ -20,8 +36,9 @@ const validId = (id) => typeof id === "string" && id.length > 0 && id.length <= 
 
 export async function onRequestGet(context) {
   const { request, env } = context;
-  const syncId = new URL(request.url).searchParams.get("id");
-  if (!validId(syncId)) return fail(400, "Missing or invalid Sync ID");
+  const rawId = new URL(request.url).searchParams.get("id");
+  const syncId = await normalizeSyncId(rawId);
+  if (!syncId) return fail(400, "Missing or invalid Sync ID");
 
   try {
     const data = await env.OPERATOR_SYNC.get(syncId);
@@ -39,7 +56,8 @@ export async function onRequestPost(context) {
     try { body = await request.json(); } catch { return fail(400, "Invalid JSON"); }
     const { id, data } = body || {};
 
-    if (!validId(id)) return fail(400, "Missing or invalid Sync ID");
+    const syncId = await normalizeSyncId(id);
+    if (!syncId) return fail(400, "Missing or invalid Sync ID");
     if (!data || typeof data !== "object" || Array.isArray(data)) return fail(400, "Missing data");
 
     const existing = await env.OPERATOR_SYNC.get(id);
@@ -60,7 +78,8 @@ export async function onRequestPost(context) {
     }
 
     // New entries require a strong ID. Existing legacy entries are still writable.
-    if (!existing && !STRONG_ID.test(id)) return fail(400, "Weak sync code: generate a secure one");
+    // Accept both strong random codes and hashed passphrases for new entries.
+    // Only reject if the raw ID was too short (already handled above).
 
     const serialized = JSON.stringify(data);
     if (serialized.length > MAX_BYTES) return fail(413, "Payload too large");
