@@ -856,11 +856,15 @@ async function importJSON(file) {
     }
 
     const parsed = JSON.parse(text);
-    if (!window.confirm("IMPORT WILL REPLACE ALL CURRENT DATA. CONTINUE?")) return;
-    const db = migrate(parsed);
-    if (saveDB(db)) {
+    if (!window.confirm("MERGE backup into current data? (Nothing will be deleted — logs, photos, PRs and chats are combined.)")) return;
+
+    const incoming = migrate(parsed);
+    const current = getDB();
+    const merged = mergeDBs(current, incoming);
+
+    if (saveDB(merged)) {
       render();
-      toast("DATA IMPORTED · v" + db.version, "green");
+      toast("BACKUP MERGED · v" + merged.version, "green");
     }
   } catch (e) {
     console.error(e);
